@@ -1,0 +1,2 @@
+/* Real estate site plan. */
+.plan{background:#6f9a5f;border-radius:var(--r);overflow:hidden}.plan svg{width:100%}@media(max-width:600px){.plan{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}.plan svg{min-width:520px}}.plot{cursor:pointer}.plot:focus-visible{outline:none}.plot:focus-visible .pb,.plot:hover .pb{stroke:#fff;stroke-width:4}.plot.sel .pb{stroke:#fff;stroke-width:5}.plot.dim{opacity:.28}

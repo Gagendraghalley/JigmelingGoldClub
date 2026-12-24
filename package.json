@@ -1,0 +1,10 @@
+{
+  "name": "royal-jigmeling-golf-club",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static website prototype for Royal Jigmeling Golf Club, Gelephu. No build step.",
+  "scripts": {
+    "start": "npx --yes serve -l 3000 .",
+    "format": "npx --yes prettier --write \"**/*.{html,css,js}\""
+  }
+}

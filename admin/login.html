@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log in · Admin · Royal Jigmeling Golf Club</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+
+<!-- Already logged in: go straight to the console, to the page that was asked for (#finance…). -->
+<script src="js/core/auth.js"></script>
+<script>if (AUTH.ok()) location.replace('index.html' + location.hash);</script>
+
+<link rel="stylesheet" href="../css/base/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body class="lg">
+<main class="lg-in">
+  <a class="lg-brand" href="../index.html" aria-label="Royal Jigmeling Golf Club website">
+    <img src="../assets/icons/favicon.svg" width="48" height="48" alt="">
+    <span><b>Royal Jigmeling</b><small>Golf Club · Admin</small></span>
+  </a>
+
+  <form class="lg-card" id="lg-form" novalidate>
+    <h1>Log in</h1>
+    <p class="muted">Staff console for the club and its five companies.</p>
+
+    <p class="lg-ok" id="lg-ok" hidden>You’ve logged out. Log in again to open the console.</p>
+    <p class="lg-err" id="lg-err" role="alert" hidden></p>
+
+    <label class="field">Username
+      <input id="lg-u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+    </label>
+    <label class="field">Password
+      <input id="lg-p" name="password" type="password" autocomplete="current-password" required>
+    </label>
+
+    <button class="btn lg-go" type="submit">Log in</button>
+    <p class="lg-hint" id="lg-hint"></p><!-- filled from AUTH by js/login.js -->
+  </form>
+
+  <p class="lg-note">Design preview: login is checked in this browser only.</p>
+  <a class="lg-back" href="../index.html">← Back to the website</a>
+</main>
+
+<script src="js/login.js"></script>
+</body>
+</html>

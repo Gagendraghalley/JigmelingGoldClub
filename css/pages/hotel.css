@@ -1,0 +1,8 @@
+/* Hotel page: building facade window picker, room cards, facilities. */
+.fac{background:linear-gradient(#25375c,#8a6f7b 62%,#d9a877);border-radius:var(--r);padding:32px 16px 0;overflow-x:auto}.fac>div{min-width:640px;max-width:860px;margin:auto}.fac svg{width:100%}.fl{background:#efe5cf;border-inline:12px solid #d8c9a7;border-bottom:7px solid #7a3f22;display:grid;gap:8px;padding:12px 14px 14px}.fl:last-of-type{border-bottom-color:#4d4a40}
+.win{height:52px;border:3px solid #6b3a20;border-radius:2px 2px 0 0;background:#2b3340;color:#d2d6da;font-size:13px;font-weight:600;padding:0;box-shadow:0 -4px 0 #a8623a;transition:background .2s}.win.on{background:#ffd98a;color:#3a2a08}.win.on:hover{background:#ffe9b8}.win[aria-pressed=true]{background:#12361f;color:#fff;outline:3px solid #fff;outline-offset:1px}.win:disabled{cursor:not-allowed}
+.key{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:14px}.key span{display:flex;gap:9px;align-items:center}.key i{width:16px;height:16px;border-radius:2px;border:1px solid #6b3a20}
+.room{padding:14px 14px 20px;display:grid;gap:14px;text-align:left;width:100%;color:inherit}.room>div{padding-inline:6px;display:grid;gap:8px}
+.pr{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px}.price{font:400 26px/1.1 var(--display);font-variant-numeric:lining-nums}
+.fx{display:grid;gap:12px;align-content:start}.fx .tags{gap:4px 16px}
+@media(max-width:480px){.fxg{grid-template-columns:minmax(0,1fr)}}

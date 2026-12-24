@@ -1,0 +1,7 @@
+/* Mines / materials page: quotation rows, haulage drawing, material catalogue. */
+.mat,.court,.room{align-content:start}.hb button{all:unset;cursor:pointer;min-height:30px;text-decoration:underline;text-underline-offset:3px}.hb button:focus-visible{outline:2px solid var(--gold)}
+.mats{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
+.mat{padding:14px 14px 18px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);display:grid;gap:14px;box-shadow:var(--sh1);color:inherit}.mat canvas{width:100%;aspect-ratio:8/5}.mat>div{padding-inline:4px;display:grid;gap:6px;justify-items:start}.mat .btn{margin-top:8px;pointer-events:none}.mat[aria-pressed=true] .btn{background:var(--forest);border-color:var(--forest);color:#fff}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
+input.ro{background:var(--sand);color:var(--muted)}
+.haul{background:#dfe7dc;border-radius:var(--r);overflow:hidden}.haul .tr{transition:transform .5s}

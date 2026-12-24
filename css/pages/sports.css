@@ -1,0 +1,4 @@
+/* Sports: court cards. */
+.court{padding:0;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);text-align:left;display:grid;color:inherit}.court svg,.court img{width:100%;aspect-ratio:3/2;object-fit:cover}.court>div{padding:12px 14px 14px;display:grid;gap:8px}
+/* Four court cards drop to two across when their card is narrow, such as beside the side card on small laptops. */
+.cq{container-type:inline-size}@container (max-width:560px){.courts.four{grid-template-columns:repeat(2,minmax(0,1fr))}}

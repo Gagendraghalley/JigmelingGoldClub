@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Jigmeling Golf Club prototype</title>
+<meta name="claude:search" content="Interactive website prototype for Royal Jigmeling Golf Club in Gelephu, Bhutan, and its companies: golf, hotels, plant nurseries, building materials, real estate and sports venues. Visitors book tee times, rooms and courts, shop for plants, price stone and gravel with haulage, explore villa site plans, and follow their bookings in one account and an executive dashboard. Forest green, gold and warm white with serif headings, a crest intro, photography and drawn plans; every booking and price is simulated.">
+<meta name="description" content="Interactive website prototype for Royal Jigmeling Golf Club and its five companies: golf, hotels, nurseries, mines and real estate, with several hotels, nurseries, housing developments and sports venues across Gelephu Mindfulness City. Visitors pick a property, then book tee times, rooms and courts, shop for plants, price materials with haulage, explore site plans, manage one account and view an executive dashboard. A clean business look in forest green, gold and warm white: a white header under a slim utility bar, a green title band on each page, a notice strip, and form cards beside picture cards, set in Georgia; every booking and price is simulated.">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+<!-- Styles: order matters (same cascade order as the original single file) -->
+<link rel="stylesheet" href="css/base/tokens.css">
+<link rel="stylesheet" href="css/base/reset.css">
+<link rel="stylesheet" href="css/components/core.css">
+<link rel="stylesheet" href="css/components/page-hero.css">
+<link rel="stylesheet" href="css/base/responsive.css">
+<link rel="stylesheet" href="css/layout/header.css">
+<link rel="stylesheet" href="css/pages/home.css">
+<link rel="stylesheet" href="css/pages/golf.css">
+<link rel="stylesheet" href="css/pages/hotel.css">
+<link rel="stylesheet" href="css/components/selectable-cards.css">
+<link rel="stylesheet" href="css/pages/nursery.css">
+<link rel="stylesheet" href="css/pages/mines.css">
+<link rel="stylesheet" href="css/pages/real-estate.css">
+<link rel="stylesheet" href="css/pages/services.css">
+<link rel="stylesheet" href="css/pages/sports.css">
+<link rel="stylesheet" href="css/components/property-rail.css">
+<link rel="stylesheet" href="css/pages/dashboards.css">
+<link rel="stylesheet" href="css/components/overlays.css">
+<link rel="stylesheet" href="css/layout/footer.css">
+<link rel="stylesheet" href="css/components/motion.css">
+<!-- The brand intro plays on every page load, except for visitors who ask for reduced motion. -->
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('ni')</script>
+</head>
+<body>
+<div class="splash" id="splash" aria-hidden="true"><div class="ii"><svg viewBox="0 0 44 44"><circle class="ic" cx="22" cy="22" r="21" pathLength="100" transform="rotate(-90 22 22)"/><g class="icr"><path d="M11.5 29 10 16.5l6.2 5L22 13l5.8 8.5 6.2-5L32.5 29z"/><path d="M11.5 30.6h21v2.8h-21z"/><circle cx="10" cy="15.2" r="1.6"/><circle cx="22" cy="11.6" r="1.6"/><circle cx="34" cy="15.2" r="1.6"/></g></svg><b>Royal Jigmeling</b><i></i><small>Golf Club</small></div></div>
+<div class="ubar w"><div class="in"><span class="loc">Jigmeling · Gelephu · Bhutan</span><div class="ulinks"><a class="u-wx" id="wxNow" href="#golf-weather">Weather</a><button data-a="search">Search</button><a href="#account">My account</a><a class="u-ex" href="#executive">Executive</a><a class="u-ex" href="admin/index.html">Admin</a><button data-a="cart" aria-label="Bag">Bag <i id="cartN">0</i></button></div></div></div>
+<div class="top" id="top">
+<header class="w"><div class="in">
+<a class="logo" href="#home"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#f6f1e4" stroke="#dccb9f"/><path d="M11.5 29 10 16.5l6.2 5L22 13l5.8 8.5 6.2-5L32.5 29z" fill="#b8923f"/><path d="M11.5 30.6h21v2.8h-21z" fill="#b8923f"/><circle cx="10" cy="15.2" r="1.6" fill="#b8923f"/><circle cx="22" cy="11.6" r="1.6" fill="#b8923f"/><circle cx="34" cy="15.2" r="1.6" fill="#b8923f"/></svg><span class="lt"><b>Royal Jigmeling</b><small>Golf Club</small></span></a>
+<nav class="m" id="nav" aria-label="Main"><a href="#golf">Golf</a><a href="#hotel"><span>Hotels<span class="mc" data-k="hotel"></span></span></a><a href="#nursery"><span>Nurseries<span class="mc" data-k="nursery"></span></span></a><a href="#mines">Mines</a><a href="#villas"><span>Real estate<span class="mc" data-k="villas"></span></span></a><a href="#sports"><span>Sports<span class="mc" data-k="sports"></span></span></a><a href="#hire">Services</a><div class="mfoot"><button class="btn g" data-a="bookshop">Book &amp; shop</button><button class="btn w" data-a="search">Search</button><a class="btn w" href="#executive">Executive</a><a class="btn w" href="admin/index.html">Admin</a><p>Jigmeling, Gelephu, Bhutan</p></div></nav>
+<div class="tools"><button class="btn g s" data-a="bookshop">Book &amp; shop</button><button id="burger" data-a="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="bb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="bx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+</div></header>
+</div>
+
+<!-- Views are rendered into #v by js/app/router.js -->
+<main id="v" tabindex="-1" style="outline:none"></main>
+<footer class="w"><div class="in">
+<div class="ftop"><div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="#dcc28a" stroke-opacity=".6"/><path d="M11.5 29 10 16.5l6.2 5L22 13l5.8 8.5 6.2-5L32.5 29z" fill="#dcc28a"/><path d="M11.5 30.6h21v2.8h-21z" fill="#dcc28a"/><circle cx="10" cy="15.2" r="1.6" fill="#dcc28a"/><circle cx="22" cy="11.6" r="1.6" fill="#dcc28a"/><circle cx="34" cy="15.2" r="1.6" fill="#dcc28a"/></svg><h2>Royal Jigmeling Golf Club</h2><p>Golf, hotels, nurseries, mines and real estate across Gelephu Mindfulness City, Bhutan.</p></div><div class="fcta"><button class="btn g" data-a="bookshop">Book &amp; shop</button><a class="btn w" href="#hotel">Find a room</a></div></div>
+<div class="fcols">
+<div><h3>Visit</h3><a href="#golf">Tee times</a><a href="#hotel">Hotels</a><a href="#sports">Sports venues</a><a href="#villas">Real estate</a></div>
+<div><h3>Trade</h3><a href="#nursery">Nurseries and wholesale</a><a href="#mines">Materials quotation</a><a href="#hire">Machinery and landscaping</a></div>
+<div><h3>Manage</h3><a href="#account">My account</a><a href="#executive">Executive dashboard</a><a href="admin/index.html">Admin console</a><a href="#status">Status register</a></div>
+<div><h3>About this prototype</h3><p>No payment is taken and nothing is reserved. Prices, stock, rooms, villas and performance figures are samples until the club confirms them.</p><a href="#status">Status register and photo credits</a></div>
+</div>
+<div class="fbot"><span>Royal Jigmeling Golf Club, Jigmeling, Gelephu, Bhutan</span><span>Interactive prototype for review</span></div>
+</div></footer>
+<dialog id="dlg" aria-label="Details"><button class="x" data-a="close" aria-label="Close">×</button><div id="dc"></div></dialog>
+<div id="tip" role="status"></div><div id="toast" role="status"></div>
+
+<!-- Scripts: plain (non-module) scripts that share one global scope, loaded in order.
+     This keeps the site working when index.html is opened straight from disk. -->
+<script src="js/data/images.js"></script>
+<script src="js/core/utils.js"></script>
+<script src="js/data/companies.js"></script>
+<script src="js/data/golf.js"></script>
+<script src="js/data/hotels.js"></script>
+<script src="js/data/nursery.js"></script>
+<script src="js/data/mines.js"></script>
+<script src="js/data/real-estate.js"></script>
+<script src="js/data/services.js"></script>
+<script src="js/data/sports.js"></script>
+<script src="js/data/weather.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/availability.js"></script>
+<script src="js/services/weather.js"></script>
+<script src="js/ui/drawings.js"></script>
+<script src="js/core/pricing.js"></script>
+<script src="js/ui/parts.js"></script>
+<script src="js/core/properties.js"></script>
+<script src="js/views/shared.js"></script>
+<script src="js/views/home.js"></script>
+<script src="js/views/golf.js"></script>
+<script src="js/views/hotel.js"></script>
+<script src="js/views/sports.js"></script>
+<script src="js/views/nursery.js"></script>
+<script src="js/views/mines.js"></script>
+<script src="js/views/villas.js"></script>
+<script src="js/views/hire.js"></script>
+<script src="js/views/account.js"></script>
+<script src="js/views/executive.js"></script>
+<script src="js/views/status.js"></script>
+<script src="js/ui/chart.js"></script>
+<script src="js/ui/motion.js"></script>
+<script src="js/app/router.js"></script>
+<script src="js/app/dialogs.js"></script>
+<script src="js/app/actions.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

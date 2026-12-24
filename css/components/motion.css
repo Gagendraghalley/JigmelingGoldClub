@@ -1,0 +1,106 @@
+/* Motion and finish: brand intro, page entrances, scroll reveals, hover depth, header, dialog and toast polish.
+   js/ui/motion.js marks blocks with data-rv="0" (waiting) and data-rv="1" (revealing), then removes the mark.
+   Every effect ends in the page's normal look. With reduced motion, css/base/responsive.css switches
+   animations and transitions off and motion.js adds nothing. Loaded last so it can refine earlier rules. */
+:root{--eo:cubic-bezier(.16,1,.3,1);--eio:cubic-bezier(.76,0,.24,1)}
+
+/* ---------- brand intro: every page load, not with reduced motion (see the script in index.html <head>) ---------- */
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--forest);color:#f3efe4;overflow:hidden;cursor:pointer;animation:m-lift .95s var(--eio) 1.35s forwards}
+.ni .splash{display:none}
+.splash::before{content:"";position:absolute;inset:-40px;background:url(../../assets/images/site/contours.svg) center/cover no-repeat;opacity:.1;animation:m-drift 14s ease-out both}
+.splash::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold2) 50%,var(--gold) 70%,transparent)}
+.splash .ii{position:relative;display:grid;justify-items:center;gap:16px;text-align:center;padding:24px;animation:m-liftin .95s var(--eio) 1.35s forwards}
+.splash svg{width:88px;height:88px;overflow:visible}
+.splash .ic{fill:none;stroke:var(--gold2);stroke-width:.9;stroke-dasharray:100;stroke-dashoffset:100;animation:m-draw 1.2s var(--eio) .05s forwards}
+.splash .icr{fill:var(--gold2);opacity:0;transform:translateY(5px);animation:m-show .9s var(--eo) .45s forwards}
+.splash b{font:400 clamp(20px,2.6vw,28px)/1 var(--display);letter-spacing:.22em;margin-right:-.22em;text-transform:uppercase;opacity:0;animation:m-rise 1s var(--eo) .6s both}
+.splash i{display:block;width:150px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);animation:m-show 1.1s var(--eo) .8s forwards}
+.splash small{font:600 11px/1 var(--sans);letter-spacing:.6em;margin-right:-.6em;text-transform:uppercase;color:var(--gold2);opacity:0;animation:m-rise 1s var(--eo) .9s both}
+/* a click or key skips ahead: a new animation name restarts the lift at once */
+.splash.skip{animation:m-lift2 .75s var(--eio) forwards}.splash.skip .ii{animation:m-liftin2 .75s var(--eio) forwards}
+@keyframes m-lift{to{transform:translate3d(0,-100%,0)}}@keyframes m-lift2{to{transform:translate3d(0,-100%,0)}}
+@keyframes m-liftin{to{opacity:0;transform:translate3d(0,-70px,0)}}@keyframes m-liftin2{to{opacity:0;transform:translate3d(0,-70px,0)}}
+@keyframes m-draw{to{stroke-dashoffset:0}}
+@keyframes m-show{to{opacity:1;transform:none}}
+@keyframes m-rise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+@keyframes m-drift{from{transform:translate3d(-24px,8px,0) scale(1.02)}to{transform:translate3d(24px,-10px,0) scale(1.06)}}
+
+/* ---------- green title bands: soft light and slowly drifting contour lines ---------- */
+.ph,.hd-band{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(1000px 460px at 92% -12%,#2f6149 0%,transparent 70%),radial-gradient(700px 360px at -6% 112%,#173a2a 0%,transparent 70%),var(--forest)}
+.ph::before,.hd-band::before{content:"";position:absolute;inset:-60px;z-index:-1;background:url(../../assets/images/site/contours.svg) 70% 35%/cover no-repeat;opacity:.085;pointer-events:none;animation:m-drift 36s ease-in-out infinite alternate}
+
+/* ---------- header: frosted when scrolled, gold reading-progress hairline ---------- */
+/* The white layer is a pseudo-element, not the header itself: a backdrop filter on the header would
+   trap the fixed mobile menu inside it. It is painted after the menu, so the bar stays white over it. */
+header{background:none}
+header::after{content:"";position:absolute;inset:0;z-index:-1;background:#fff;transition:background-color .4s var(--eo)}
+.top.solid header::after{background:#ffffffd4;-webkit-backdrop-filter:saturate(1.7) blur(16px);backdrop-filter:saturate(1.7) blur(16px)}
+body.mopen .top header::after{background:#fff;transition:none}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--goldink),var(--gold) 60%,var(--gold2));transform:scaleX(var(--sp,0));transform-origin:left}
+
+/* ---------- page entrances and scroll reveals ---------- */
+:root [data-rv="0"]{opacity:0;transform:translate3d(0,30px,0)}
+:root [data-rv="1"]{transition:opacity 1s var(--eo) var(--rd,0s),transform 1.3s var(--eo) var(--rd,0s)}
+/* eyebrows wipe in from the left */
+:root .kick[data-rv="0"]{opacity:1;transform:none;clip-path:inset(0 100% 0 0)}
+:root .kick[data-rv="1"]{clip-path:inset(0);transition:clip-path 1.2s var(--eio) var(--rd,0s)}
+/* page titles: each word rises out of a soft blur */
+:root .wsplit[data-rv]{opacity:1;transform:none}
+.wd{display:inline-block}
+:root [data-rv="0"] .wd{opacity:0;transform:translate3d(0,.42em,0);filter:blur(8px)}
+:root [data-rv="1"] .wd{transition:opacity .9s var(--eo),transform 1.2s var(--eo),filter .9s var(--eo);transition-delay:calc(var(--rd,0s) + var(--wi,0) * 60ms)}
+/* pictures settle from a slight zoom; images still loading fade in when ready */
+.pic img{transition:scale 1.4s var(--eo),opacity .9s ease}
+:root [data-rv="0"] .pic img{scale:1.14}
+:root [data-rv="1"] .pic img{transition:scale 1.8s var(--eo) var(--rd,0s),opacity .9s ease}
+img[data-ld]{opacity:0}.pm img{transition:opacity .9s ease}
+/* home hero picture: a curtain opens upward, the photo settles, then the weather card rises */
+#hero .pic img{scale:1.1;translate:0 var(--py,0px)}
+:root .hpic[data-rv="0"]{opacity:1;transform:none}
+:root .hpic[data-rv="0"] .pic{clip-path:inset(100% 0 0 0)}
+:root .hpic[data-rv="1"] .pic{clip-path:inset(0);transition:clip-path 1.3s var(--eio) var(--rd,0s)}
+:root #hero .hpic[data-rv="0"] .pic img{scale:1.4}
+:root #hero .hpic[data-rv="1"] .pic img{transition:scale 2.6s var(--eo) var(--rd,0s),opacity .9s ease}
+:root .hpic[data-rv="0"] .wx{opacity:0;translate:0 26px}
+:root .hpic[data-rv="1"] .wx{transition:opacity 1s var(--eo) calc(var(--rd,0s) + .95s),translate 1.3s var(--eo) calc(var(--rd,0s) + .95s)}
+/* progress bars grow from the left, one after another */
+:root [data-rv="0"] .bar i{transform:scaleX(0);transform-origin:left}
+:root [data-rv="1"] .bar i{transform-origin:left;transition:transform 1.4s var(--eo) calc(var(--rd,0s) + .3s + var(--bi,0) * 45ms)}
+/* revenue chart: columns rise from the baseline (js/ui/chart.js wraps each month in .col) */
+#chart.grow .col{transform-box:view-box;animation:m-col 1.2s var(--eo) calc(var(--cd,0s) + .3s + var(--i,0) * 45ms) both}
+@keyframes m-col{from{transform:scaleY(0)}}
+/* key figures count up (motion.js); keep their width steady while the digits change */
+.figs b,.kpi b{font-variant-numeric:lining-nums tabular-nums}
+
+/* ---------- hover depth ---------- */
+.co,.prod,.svc{transition:transform .7s var(--eo),box-shadow .7s var(--eo),border-color .4s}
+.co:hover,.prod:hover,.svc:hover{transform:translate3d(0,-6px,0);box-shadow:0 34px 56px -36px #1c242075}
+:is(.co,.prod,.svc,.side,.room:not(:disabled)):hover .pic img{scale:1.06}
+:is(.room,.mat,.mach,.court,.prop){transition:transform .55s var(--eo),box-shadow .45s var(--eo),border-color .3s}
+:is(.room,.mat,.mach,.court,.prop):hover:not(:disabled){transform:translate3d(0,-3px,0)}
+.court>svg,.court>img{transition:scale 1.3s var(--eo),opacity .9s ease}.court:hover>svg,.court:hover>img{scale:1.06}
+.wxd div{transition:transform .5s var(--eo),box-shadow .5s var(--eo)}.wxd div:hover{transform:translate3d(0,-3px,0);box-shadow:var(--sh2)}
+.fcols a{transition:color .2s,transform .45s var(--eo)}.fcols a:hover{transform:translate3d(4px,0,0)}
+/* filled buttons: a soft light passes across on hover */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:not(.o):not(.w)::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 28%,#ffffff40 46%,#ffffff14 54%,transparent 70%);transform:translateX(-115%)}
+.btn:not(.o):not(.w):hover::after{transform:translateX(115%);transition:transform 1s var(--eo)}
+
+/* ---------- dialog: rises in, contents follow, fades out on close ---------- */
+dialog[open]{animation:m-dlg .6s var(--eo)}
+dialog[open]::backdrop{animation:m-fade .5s ease both}
+dialog.fresh>div>*{animation:m-rise .7s var(--eo) both}
+dialog.fresh>div>:nth-child(2){animation-delay:.05s}dialog.fresh>div>:nth-child(3){animation-delay:.1s}dialog.fresh>div>:nth-child(4){animation-delay:.15s}dialog.fresh>div>:nth-child(5){animation-delay:.2s}dialog.fresh>div>:nth-child(n+6){animation-delay:.25s}
+dialog.out{animation:m-dlgout .28s cubic-bezier(.4,0,1,1) forwards}
+dialog.out::backdrop{animation:m-fadeout .28s ease forwards}
+.bs a{transition:background .2s,padding .45s var(--eo)}.bs a:hover{padding-left:12px}
+@keyframes m-dlg{from{opacity:0;transform:translate3d(0,22px,0) scale(.97)}}
+@keyframes m-dlgout{to{opacity:0;transform:translate3d(0,12px,0) scale(.98)}}
+@keyframes m-fade{from{opacity:0}}@keyframes m-fadeout{to{opacity:0}}
+
+/* ---------- toast: a gold line shows how long it stays ---------- */
+#toast::after{content:"";position:absolute;left:16px;right:16px;bottom:7px;height:1px;background:var(--gold2);opacity:.75;transform:scaleX(0);transform-origin:left}
+#toast.run::after{animation:m-time 2.6s linear both}
+@keyframes m-time{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+@media print{:root [data-rv]{opacity:1!important;transform:none!important;clip-path:none!important}.splash{display:none}}

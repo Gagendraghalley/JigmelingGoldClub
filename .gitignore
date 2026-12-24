@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+*.log
+.vscode/*
+!.vscode/extensions.json
+
+# Local tool settings
+.claude/
+.github/modernize/
+
+# Business documents: kept out of the public repo
+*.docx
