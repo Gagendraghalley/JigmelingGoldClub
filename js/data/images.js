@@ -17,7 +17,7 @@ const IMG = {
   "r1": "assets/images/rooms/deluxe.jpg",
   "r2": "assets/images/rooms/premium.jpg",
   "r3": "assets/images/rooms/executive-suite.jpg",
-  "r4": "assets/images/rooms/stone-bath.jpg", // not used by any page yet
+  "r4": "assets/images/rooms/stone-bath.jpg", // bathroom scene in the room walkthroughs
   "field": "assets/images/site/field.jpg",
   "golf": "assets/images/site/golf.jpg",
   "hero": "assets/images/site/hero.jpg",

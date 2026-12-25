@@ -1,0 +1,33 @@
+/* Estate map: company filters, drawn map with pins, and the side list with the chosen place (js/ui/map.js). */
+.gm-f button{display:inline-flex;align-items:center;gap:8px}.gm-f small{font-weight:400;opacity:.7}
+.gm-f i,.gm-co i,.gm-list i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 2px #fff}
+.gm-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(260px,1fr);gap:24px;align-items:start}
+.gm-card{display:grid;gap:12px;padding:14px}
+.gmap{overflow-x:auto;border-radius:3px;border:1px solid var(--line)}
+.gm-in{position:relative;min-width:680px;aspect-ratio:5/3}
+.gm-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gm-art text{font:italic 18px var(--display);fill:#5b645e;text-anchor:middle;paint-order:stroke;stroke:#e9ebd8;stroke-width:4px;stroke-linejoin:round}
+.gm-art .gm-z{font:700 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;fill:#3f4a43}
+.gm-art .gm-s{font:600 13px var(--sans);font-style:normal;fill:#6b766f}
+.gm-art .gm-ridge{font-size:22px;fill:#f4f2ec;stroke:none;letter-spacing:.04em}
+.gm-art .gm-river{font-size:17px;fill:#4f7f96;stroke:#dcd8c3}
+/* A pin: a rotated rounded square makes the drop; its point sits on the place. */
+.mpin{position:absolute;width:30px;height:37px;padding:0;border:0;background:none;color:var(--g,#fff);transform:translate(-50%,-100%);transform-origin:50% 100%;z-index:1;transition:transform .3s var(--ease)}
+.mpin::before{content:"";position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);box-shadow:0 0 0 2px #fff,0 8px 14px -6px #10251bb3}
+.mpin svg{position:absolute;left:7px;top:7px;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mpin b{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .2s}
+.mpin:hover,.mpin:focus-visible{transform:translate(-50%,-100%) scale(1.14);z-index:3}
+.mpin:hover b,.mpin:focus-visible b,.mpin[aria-pressed=true] b{opacity:1}
+.mpin[aria-pressed=true]{transform:translate(-50%,-100%) scale(1.28);z-index:2}
+.mpin[aria-pressed=true]::after{content:"";position:absolute;left:50%;bottom:-6px;width:18px;height:8px;margin-left:-9px;border-radius:50%;background:#10251b40;animation:gm-ring 1.8s ease-out infinite}
+@keyframes gm-ring{from{transform:scale(.6);opacity:1}to{transform:scale(2.2);opacity:0}}
+.gm-side{display:grid;gap:18px;padding:clamp(18px,2vw,24px)}
+.gm-d{display:grid;gap:8px;justify-items:start}.gm-d h3{font-size:24px}
+.gm-co{display:inline-flex;align-items:center;gap:8px;font:700 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--goldink)}
+.gm-d .btn{margin-top:6px}
+.gm-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-height:330px;overflow-y:auto}
+.gm-list button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:10px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;transition:background .2s}
+.gm-list button:hover{background:var(--sand)}.gm-list button[aria-pressed=true]{background:#1e43310f;box-shadow:inset 3px 0 0 var(--forest)}
+.gm-list span{display:grid;gap:2px}.gm-list b{font-size:14.5px}.gm-list small{font-size:13px;color:var(--muted)}
+@media(max-width:960px){.gm-grid{grid-template-columns:minmax(0,1fr)}.gm-list{max-height:none}}
+@media(prefers-reduced-motion:reduce){.mpin{transition:none}.mpin[aria-pressed=true]::after{animation:none;display:none}}

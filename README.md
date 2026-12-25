@@ -44,12 +44,12 @@ royal-jigmeling-golf-club/
 │   │                           · motion (intro, entrances, reveals, hover, header; loaded last)
 │   └── pages/                  home · golf · hotel · nursery · mines · real-estate · services · sports · dashboards
 └── js/
-    ├── data/                   Sample content: images, companies, golf, hotels, nursery, mines,
-    │                           real-estate, services, sports, weather normals
+    ├── data/                   Sample content: images, companies, golf, hotels (with room walkthroughs),
+    │                           nursery, mines, real-estate, services, sports, weather normals, map positions
     ├── core/                   utils · state (S, U, localStorage) · availability · pricing · properties
     ├── services/weather.js     Live forecast from Open-Meteo, demo fallback when offline
     ├── ui/                     drawings (SVG/canvas illustrations) · parts (live summaries, form fields) · chart
-    │                           · motion (when and what animates)
+    │                           · motion (when and what animates) · map (estate map) · tour (room walkthrough)
     ├── views/                  One file per page; each adds V.<route> and returns that page's HTML
     ├── app/                    router (hash routes) · dialogs (toast, receipts, cart) · actions (clicks, inputs)
     └── main.js                 Global listeners and start-up
@@ -62,6 +62,13 @@ royal-jigmeling-golf-club/
 - **State.** `S` holds bookings, the cart and the profile, and is saved to `localStorage` under `rjgc-demo-1`. `U` holds on-screen selections such as dates, players and the chosen room, and is not saved. *Account → Reset the demo* clears both.
 - **Actions.** Buttons carry `data-a="actionName"`, handled in `js/app/actions.js`. Inputs carry `data-m="path.to.value"` and update `U` directly.
 - **Load order matters.** The scripts are plain `<script>` tags (not ES modules) that share one global scope, so the order in `index.html` is the dependency order: data → core → services → ui → views → app → main. This is also why the site works when opened straight from disk. Stylesheets keep the original cascade order, so keep their order too.
+
+## Room walkthroughs and the estate map
+
+Both are sample content for the demo, labelled as such on the page and in the status register.
+
+- **Room walkthrough.** Every window in the hotel picker opens a dialog with a sample "video" of that room: slow pans and cross-fades across the room pictures, with play/pause, a scene bar, a timer and a strip of photos. The last scene is the view from the window, which depends on the hotel and the floor. A free room is also selected; an occupied one can be previewed but not booked. The scenes are `TOUR` and each hotel's `vw` in `js/data/hotels.js`; the player is `js/ui/tour.js`. With reduced motion it does not play by itself or pan.
+- **Estate map.** A drawn concept map of Gelephu Mindfulness City, not to scale, with a pin for every place of the five companies: the course, hotels, nurseries, developments, sports venues and the mine. It is on the home page (all companies) and at the foot of the golf, hotel, sports, nursery, mines and real estate pages (filtered to that company). Choosing a pin or a name shows the place and a link to open it. Positions are in `js/data/map.js`: a property's area places it in a zone, so a new property appears on the map without extra work. The drawing and pins are `js/ui/map.js`.
 
 ## Admin console
 
@@ -97,6 +104,8 @@ How it fits the code: views are re-rendered whole on most clicks (`refresh()`), 
 | Animation look and timing, or removing one effect | `css/components/motion.css` |
 | What animates and when (reveal order, swaps, count-ups) | `js/ui/motion.js` |
 | A photo | Replace the file in `assets/images/…` (same name), or add it and register it in `js/data/images.js` |
+| A room walkthrough's scenes, captions or window views | `TOUR` and each hotel's `vw` in `js/data/hotels.js` |
+| Where a place sits on the estate map | `ZONES`, `COURSE` and `MINE` in `js/data/map.js` |
 
 **Adding a page**
 
@@ -115,5 +124,4 @@ Upload the whole folder to any static host: GitHub Pages, Netlify, Vercel, Cloud
 
 ## Notes
 
-- `assets/images/rooms/stone-bath.jpg` (key `r4`) came with the prototype but no page uses it yet.
 - The JavaScript keeps the original prototype's compact style. Run `npm run format` (Prettier) to expand it into readable, multi-line code.

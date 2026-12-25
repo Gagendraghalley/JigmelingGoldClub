@@ -83,7 +83,8 @@ function idle(fn){const w=()=>{const t=busy-performance.now();if(!off()&&(!open|
 const SW={quick:['#qf>*',45],'golf.part':['.slots .slot',10],'golf.date':['.slots .slot',10],'golf.hole':['.holes svg',0,'fade'],'golf.time':['.slot[aria-pressed=true]',0,'pulse'],
  'sport.k':['.slots .slot',14],'sport.date':['.slots .slot',14],'sport.h':['.slot[aria-pressed=true]',0,'pulse'],
  'shop.cat':['.prod',45],'shop.sort':['.prod',45],'shop.mode':['.prod',45],'hire.kind':['#quote .mach',40],'hire.m':['.mach[aria-pressed=true]',0,'pulse'],'hire.land':['.mach[aria-pressed=true]',0,'pulse'],'hire.other':['.mach[aria-pressed=true]',0,'pulse'],
- acc:['#v tbody tr',35],'villa.night':['.side svg',0,'fade'],plot:['.side>*',50],prop:['.prail~section .in>*',70],room:['.win[aria-pressed=true]',0,'pulse'],type:['.win[aria-pressed=true]',0,'pulse']};
+ acc:['#v tbody tr',35],'villa.night':['.side svg',0,'fade'],plot:['.side>*',50],prop:['.prail~section .in>*',70],room:['.win[aria-pressed=true]',0,'pulse'],type:['.win[aria-pressed=true]',0,'pulse'],
+ map:['.mpin',18],pin:['.gm-d>*',45]};
 const KF={rise:[{opacity:0,transform:'translate3d(0,12px,0)'},{opacity:1,transform:'none'}],fade:[{opacity:0,transform:'scale(1.015)'},{opacity:1,transform:'none'}],pulse:[{transform:'scale(1)'},{transform:'scale(.92)'},{transform:'scale(1.04)'},{transform:'none'}]};
 function swap(p){
  if(off())return;
